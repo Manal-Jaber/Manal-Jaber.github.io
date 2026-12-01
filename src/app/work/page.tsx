@@ -1,20 +1,16 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectGrid } from "@/components/ProjectGrid";
 import { projects } from "@/content/projects";
 
 export const metadata: Metadata = { title: "Work" };
 
 export default function Page() {
   return (
-    <div className="relative mx-auto mt-12 w-3/4 touch-auto pb-12">
-      <h1 className="mb-8 text-3xl">Check my latest projects</h1>
-      <ul className="grid grid-cols-3 gap-14">
-        {projects.map((project) => (
-          <li key={project.title}>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
+    <div className="container-page py-12 md:py-20">
+      <h1 className="mb-8 font-display text-3xl md:mb-12 md:text-4xl">
+        Check my latest projects
+      </h1>
+      <ProjectGrid projects={projects} headingAs="h2" />
     </div>
   );
 }

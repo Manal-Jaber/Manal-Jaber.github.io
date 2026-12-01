@@ -1,4 +1,8 @@
 /** @type {import('tailwindcss').Config} */
+
+// Colours are defined once as CSS variables in src/app/global.css.
+const token = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: [
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -6,43 +10,36 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        background: token("background"),
+        surface: token("surface"),
+        raised: token("raised"),
+        // Decorative purple: glows, borders, large shapes. Too dark for text.
+        brand: token("brand"),
+        // Readable purple for text and links (6.4:1 on the background).
+        accent: token("accent"),
+        muted: token("muted"),
+      },
+      fontFamily: {
+        // Headings and short display lines. Body text uses the system sans.
+        display: ["var(--font-preahvihear)", "ui-sans-serif", "system-ui"],
+      },
       keyframes: {
         ticker: {
-          "0%": { opacity: "1" },
+          "0%, 100%": { opacity: "1" },
           "50%": { opacity: "0" },
-          "100%": { opacity: "1" },
         },
         wobble: {
-          "0%": {
-            transform: "translate(0px, -30px)", // top
-          },
-          "25%": {
-            transform: "translate(30px, 0px)", // right
-          },
-          "50%": {
-            transform: "translate(0px, 30px)", // bottom
-          },
-          "75%": {
-            transform: "translate(-30px, 0px)", // left
-          },
-          "100%": {
-            transform: "translate(0px, -30px)", // back to top
-          },
+          "0%, 100%": { transform: "translate(0px, -30px)" },
+          "25%": { transform: "translate(30px, 0px)" },
+          "50%": { transform: "translate(0px, 30px)" },
+          "75%": { transform: "translate(-30px, 0px)" },
         },
       },
       animation: {
         ticker: "ticker 1s ease-in-out infinite",
         wobble: "wobble 3s linear infinite",
       },
-      colors: {
-        background: "#11071F",
-        header: "#1A0B2E",
-        white: "#FFFFFF",
-        purple: "#7127BA",
-      },
-    },
-    fontFamily: {
-      Preahvihear: ["var(--font-preahvihear)", "ui-sans-serif", "system-ui"],
     },
   },
   plugins: [],

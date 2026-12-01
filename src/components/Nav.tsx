@@ -53,7 +53,7 @@ export function Nav({ items }: { items: NavItem[] }) {
         id="nav-links"
         className={`${
           open ? "flex" : "hidden"
-        } absolute inset-x-0 top-full flex-col gap-4 bg-header p-4 sm:static sm:flex sm:flex-row sm:gap-20 sm:bg-transparent sm:p-0`}
+        } absolute inset-x-0 top-full flex-col gap-4 border-b border-white/10 bg-surface p-4 sm:static sm:flex sm:flex-row sm:gap-10 sm:border-0 sm:bg-transparent sm:p-0`}
       >
         {items.map(({ label, href }) => {
           const active = stripSlash(href) === pathname;
@@ -62,8 +62,10 @@ export function Nav({ items }: { items: NavItem[] }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`block underline-offset-8 transition-opacity hover:opacity-80 ${
-                  active ? "underline decoration-purple decoration-2" : ""
+                // Also covers in-page links such as /#about, where the path stays the same.
+                onClick={() => setOpen(false)}
+                className={`block underline-offset-8 transition-colors hover:text-accent ${
+                  active ? "underline decoration-accent decoration-2" : ""
                 }`}
               >
                 {label}

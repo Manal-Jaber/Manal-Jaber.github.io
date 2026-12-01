@@ -1,4 +1,4 @@
-import type { ImageData, NavItem } from "./types";
+import type { ImageData, NavItem, SocialLink } from "./types";
 
 export const site = {
   name: "Manal Jaber",
@@ -22,7 +22,30 @@ export const site = {
   /** Animated version of the avatar, shown while the logo is hovered. */
   avatarAnimatedSrc: "/avatars/manal.webp",
   nav: [
-    { label: "Home", href: "/" },
+    { label: "About", href: "/#about" },
     { label: "Work", href: "/work/" },
+    { label: "Contact", href: "/#contact" },
   ] satisfies NavItem[],
+};
+
+/**
+ * Contact details shown in the Contact section and the footer.
+ * `email` and `cv` are optional: set them to show the matching buttons.
+ * Put the CV file in `public/` and use its path, for example "/cv.pdf".
+ */
+export const contact: {
+  intro: string;
+  email?: string;
+  cv?: string;
+  social: SocialLink[];
+} = {
+  intro: "Want to work together, or just say hello? Find me here.",
+  social: [
+    {
+      label: "GitHub",
+      href: "https://github.com/Manal-Jaber",
+      icon: "github",
+    },
+    { label: "X", href: "https://x.com/ManalJaber94", icon: "x" },
+  ],
 };

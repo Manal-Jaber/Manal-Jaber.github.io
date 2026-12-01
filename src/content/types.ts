@@ -12,6 +12,12 @@ export type NavItem = {
   href: string;
 };
 
+export type SocialLink = {
+  label: string;
+  href: string;
+  icon?: IconName;
+};
+
 export type Skill = {
   label: string;
   icon: IconName;
@@ -33,6 +39,14 @@ export type Project = {
   title: string;
   description: string;
   image: ImageData;
+  /** How the screenshot fills the card cover. Defaults to "cover". */
+  imageFit?: "cover" | "contain";
   /** Live URL. Leave out when the project is not online. */
   href?: string;
+  /** Source code URL. */
+  repo?: string;
+  year?: number;
+  tags?: string[];
+  /** Featured projects are shown on the home page. */
+  featured?: boolean;
 };

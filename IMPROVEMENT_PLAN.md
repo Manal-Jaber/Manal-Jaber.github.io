@@ -148,12 +148,14 @@ Each phase is one PR from `portfolio-improvements` (or a short branch off it) in
 
 ### Phase 2: Design refresh (2–3 days)
 
-- [ ] **Tokens:** colours as CSS variables. Text accent around `#A97CF8` (verify ≥ 4.5:1 on the background); keep `#7127BA` for large and decorative elements. One type scale and one spacing scale.
-- [ ] **Layout:** `max-w-6xl px-4 md:px-8` container. Hero as a grid that stacks on mobile. About as cards. Work as `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`.
-- [ ] **One-page home** with anchor sections (R3).
-- [ ] **Project cards:** fixed aspect-ratio cover, tech tags, year, "Live" and "Code" links with `target="_blank" rel="noopener"`, focus ring, hover lift.
-- [ ] **Contact section and footer** with social links, email and CV download (R7).
-- [ ] **Motion:** fade in on scroll using CSS, disabled under `prefers-reduced-motion`.
+- [x] **Tokens:** colours as CSS variables. Text accent around `#A97CF8` (verify ≥ 4.5:1 on the background); keep `#7127BA` for large and decorative elements. One type scale and one spacing scale.
+- [x] **Layout:** `max-w-6xl px-4 md:px-8` container. Hero as a grid that stacks on mobile. About as cards. Work as `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`.
+- [x] **One-page home** with anchor sections (R3).
+- [x] **Project cards:** fixed aspect-ratio cover, tech tags, year, "Live" and "Code" links with `target="_blank" rel="noopener"`, focus ring, hover lift.
+- [x] **Contact section and footer** with social links, email and CV download (R7).
+- [x] **Motion:** fade in on scroll using CSS, disabled under `prefers-reduced-motion`.
+
+Done with placeholders, to fill in during Phase 4: project `year`, `repo` and most `tags`; contact `email` and `cv`. Each appears on the page as soon as its field is set in `src/content/`.
 
 ### Phase 3: Galaxy hero (1–2 days)
 

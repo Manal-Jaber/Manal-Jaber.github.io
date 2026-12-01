@@ -3,6 +3,8 @@ import type { Project } from "./types";
 export const projects: Project[] = [
   {
     title: "Haunted House",
+    featured: true,
+    tags: ["Three.js"],
     description: "A 3d experience of a haunted house I did on Halloween",
     image: {
       src: "/img/projects/haunted-house.png",
@@ -14,6 +16,8 @@ export const projects: Project[] = [
   },
   {
     title: "Spiral Galaxy",
+    featured: true,
+    tags: ["Three.js"],
     description:
       "A 3d experience of a spiral galaxy I did to combine my passion for astronomy with 3d",
     image: {
@@ -26,6 +30,8 @@ export const projects: Project[] = [
   },
   {
     title: "Newton Tree",
+    featured: true,
+    tags: ["Three.js"],
     description: "Get your revenge on Newton for finding gravity",
     image: {
       src: "/img/projects/newton-tree.png",
@@ -37,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     title: "Petstagram",
+    imageFit: "contain",
     description:
       "Animals lovers social platform to share moments and pics of their pets",
     image: {

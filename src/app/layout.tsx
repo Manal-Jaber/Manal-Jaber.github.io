@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@/app/global.css";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
 
@@ -42,9 +43,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={preahvihear.variable}>
-      <body className="bg-background text-white antialiased">
+      <body className="flex min-h-screen flex-col bg-background text-white antialiased">
+        <a
+          href="#main"
+          className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]"
+        >
+          Skip to content
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

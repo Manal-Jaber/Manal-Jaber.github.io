@@ -33,9 +33,9 @@ Open <http://localhost:3000>.
 ## Project layout
 
 ```
-src/app/            Routes: / , /work , /articles , /interests
+src/app/            Routes: / (one-page home) and /work
 src/app/fonts/      Preahvihear, loaded with next/font
-src/components/     Header, Nav, Intro, AboutMe, ProjectCard, Icon
+src/components/     Header, Nav, Hero, About, FeaturedWork, Contact, Footer, ...
 src/content/        Page content as typed TypeScript modules
 public/             Images served as-is
 .claude/skills/     Agent skills used when working on the 3D hero
@@ -45,17 +45,21 @@ public/             Images served as-is
 
 Text and links live in `src/content/`:
 
-| File          | Controls                                         |
-| ------------- | ------------------------------------------------ |
-| `site.ts`     | Name, avatar, navigation links and page metadata |
-| `about.ts`    | About sections and their skill lists             |
-| `projects.ts` | Project cards on `/work`                         |
-| `icons.ts`    | Brand icons available to skills                  |
-| `types.ts`    | The shape each content file must follow          |
+| File          | Controls                                                                                                        |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| `site.ts`     | Name, avatar, navigation, metadata, and the `contact` block (social links, optional `email` and `cv`)           |
+| `about.ts`    | About sections and their skill lists                                                                            |
+| `projects.ts` | Project cards. `featured: true` puts a project on the home page; `year`, `tags`, `href` and `repo` are optional |
+| `icons.ts`    | Brand icons available to skills                                                                                 |
+| `types.ts`    | The shape each content file must follow                                                                         |
 
 Content is checked at build time: a missing field or an unknown icon name
 fails `npm run typecheck` and `npm run build` instead of breaking the live page.
 A project with no `href` is shown as a plain card with no link.
+
+Colours are CSS variables at the top of `src/app/global.css`, exposed to
+Tailwind as `background`, `surface`, `raised`, `brand`, `accent` and `muted`.
+Use `accent` for purple text; `brand` is too dark to read on the background.
 
 Pages are Server Components and ship as static HTML. Only `Nav.tsx` runs in the
 browser (mobile menu and active link). New code is written in TypeScript.
