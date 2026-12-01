@@ -139,12 +139,12 @@ Each phase is one PR from `portfolio-improvements` (or a short branch off it) in
 
 ### Phase 1: Foundations (1–2 days)
 
-- [ ] Move content to typed modules (R4). Remove every `fetch`, `isMounted` and loading state.
-- [ ] Make pages and layout Server Components. Keep `"use client"` for the avatar hover, the mobile menu and the 3D canvas only.
-- [ ] CSS-only sticky header with a mobile menu button (`aria-expanded`) and an active-link style (R5).
-- [ ] Load the font with `next/font/local`.
-- [ ] Delete unused assets. Replace the 48 avatar frames with one animated `.webp`.
-- [ ] Inline SVG icons (R6).
+- [x] Move content to typed modules (R4). Remove every `fetch`, `isMounted` and loading state.
+- [x] Make pages and layout Server Components. Keep `"use client"` for the avatar hover, the mobile menu and the 3D canvas only.
+- [x] CSS-only sticky header with a mobile menu button (`aria-expanded`) and an active-link style (R5).
+- [x] Load the font with `next/font/local`.
+- [x] Delete unused assets. The 48 avatar frames were unused copies of the existing animated `manal.webp`, so they are removed outright.
+- [x] Inline SVG icons (R6).
 
 ### Phase 2: Design refresh (2–3 days)
 

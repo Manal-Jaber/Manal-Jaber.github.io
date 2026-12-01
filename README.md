@@ -34,25 +34,31 @@ Open <http://localhost:3000>.
 
 ```
 src/app/            Routes: / , /work , /articles , /interests
-src/components/     Header, Intro, AboutMe, Project
-src/subcomponents/  CustomImage
-public/data/        Page content (JSON)
-public/             Images, icons, fonts
+src/app/fonts/      Preahvihear, loaded with next/font
+src/components/     Header, Nav, Intro, AboutMe, ProjectCard, Icon
+src/content/        Page content as typed TypeScript modules
+public/             Images served as-is
 .claude/skills/     Agent skills used when working on the 3D hero
 ```
 
 ## Editing content
 
-Text and links live in `public/data/`:
+Text and links live in `src/content/`:
 
-| File          | Controls                          |
-| ------------- | --------------------------------- |
-| `Header.json` | Name, avatar and navigation links |
-| `Home.json`   | About sections and skill icons    |
-| `Work.json`   | Project cards on `/work`          |
+| File          | Controls                                         |
+| ------------- | ------------------------------------------------ |
+| `site.ts`     | Name, avatar, navigation links and page metadata |
+| `about.ts`    | About sections and their skill lists             |
+| `projects.ts` | Project cards on `/work`                         |
+| `icons.ts`    | Brand icons available to skills                  |
+| `types.ts`    | The shape each content file must follow          |
 
-New code can be written in TypeScript (`.ts` / `.tsx`). Existing `.js` / `.jsx`
-files keep working and are converted as they are touched.
+Content is checked at build time: a missing field or an unknown icon name
+fails `npm run typecheck` and `npm run build` instead of breaking the live page.
+A project with no `href` is shown as a plain card with no link.
+
+Pages are Server Components and ship as static HTML. Only `Nav.tsx` runs in the
+browser (mobile menu and active link). New code is written in TypeScript.
 
 ## Deploying
 

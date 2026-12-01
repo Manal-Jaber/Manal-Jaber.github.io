@@ -155,7 +155,8 @@ flowchart LR
 | `e8dfd08` | Adds `IMPROVEMENT_PLAN.md` (113 lines), the only diff against `main` |
 | `11e3515`, `ad006dd` (on `main`) | Added this index and four agent skills in `.claude/skills/` (three.js scene setup, materials and lighting, glTF loading, shader programming) |
 | `2f57986`, `1363348` | Plan revision 2: plain three.js galaxy hero, one-page home, typed content, branch cleanup list |
-| Phase 0 commit | Tooling: Next 15.0.4 → 15.5.29, React 19.3, explicit static export in `next.config.mjs`, TypeScript with `allowJs` (replaces `jsconfig.json`), Prettier + Tailwind plugin, `.editorconfig`, PR checks in `ci.yml`, simplified `next-deploy.yml`, project README |
+| `34dc6e9` | Tooling: Next 15.0.4 → 15.5.29, React 19.3, explicit static export in `next.config.mjs`, TypeScript with `allowJs` (replaces `jsconfig.json`), Prettier + Tailwind plugin, `.editorconfig`, PR checks in `ci.yml`, simplified `next-deploy.yml`, project README |
+| Phase 1 commit | Foundations: content moved from `public/data/*.json` to typed modules in `src/content/`; all pages are Server Components (no client `fetch`, no loading states); CSS sticky header with mobile menu (`Nav.tsx`); font via `next/font/local`; 11 PNG skill icons replaced by inline SVG (`Icon.tsx`); about 2.5 MB of unused assets removed; components converted to TSX |
 
 What the plan contains:
 - Comparison of `modern-design` and `main` (stack, pages, content, 3D, deploy, metadata).
