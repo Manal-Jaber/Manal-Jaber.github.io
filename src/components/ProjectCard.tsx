@@ -24,11 +24,14 @@ type ProjectCardProps = {
   project: Project;
   /** Heading level for the title: "h2" on /work, "h3" inside a home section. */
   headingAs?: "h2" | "h3";
+  /** Load the cover immediately instead of when it scrolls near the viewport. */
+  eager?: boolean;
 };
 
 export function ProjectCard({
   project,
   headingAs: Heading = "h3",
+  eager = false,
 }: ProjectCardProps) {
   const { image, imageFit, title, description, href, repo, year, tags } =
     project;
@@ -40,6 +43,8 @@ export function ProjectCard({
           src={image.src}
           alt={image.alt}
           fill
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
           className={
             imageFit === "contain"

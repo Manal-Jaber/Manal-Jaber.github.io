@@ -194,17 +194,40 @@ Measured: three.js loads as two on-demand chunks, about 136 KB gzipped together,
 
 ### Phase 4: Content (ongoing)
 
-- [ ] Fix copy and typos.
-- [ ] Per-project data: role, stack, year, repo link, two-line summary.
-- [ ] Real contact links.
+- [x] Fix copy and typos.
+- [ ] Per-project data: role, stack, year, repo link, two-line summary. **Needs facts from Manal.** The fields exist in `src/content/projects.ts` and appear on the cards once filled.
+- [ ] Real contact links. GitHub and X are live; **email, LinkedIn and a CV file are still needed.**
 - [ ] Bring back Articles or Interests only when there is content, as MDX files or external links.
+
+Copy to confirm with Manal:
+
+- "for the last 4 years" and "working ... at VML" were written in 2024 and may be out of date.
+- "All Stiches" and "Slaves to Siren" are kept as written. Check the spelling of both names.
+- Keywords in `src/content/site.ts` still list "Product Manager", "Project Manager" and "Data Scientist".
 
 ### Phase 5: Quality and launch (½ day)
 
-- [ ] Per-page `title` and `description`, `sitemap.ts`, `robots.ts`, OG image, web manifest, JSON-LD `Person`.
-- [ ] Skip link, `<main>`/`<nav>`/`<footer>` landmarks, one `h1` per page, keyboard pass, axe run.
-- [ ] Lighthouse ≥ 95 on mobile in all four categories.
-- [ ] Update `CHANGES_INDEX.md` (R9).
+- [x] Per-page `title` and `description`, canonical URLs, `sitemap.ts`, `robots.ts`, a 1200 × 630 OG image, web manifest with square icons, JSON-LD `Person`.
+- [x] Skip link, `<main>`/`<nav>`/`<footer>` landmarks, one `h1` per page, keyboard pass, axe run (0 violations on `/`, `/work/` and the 404 page, desktop and mobile).
+- [x] Styled 404 page, since `/articles` and `/interests` no longer exist.
+- [x] Images converted to WebP at display size (5.9 MB → 215 KB); font converted to WOFF2 (88 KB → 33 KB); first row of project covers loads eagerly.
+- [ ] Lighthouse ≥ 95 on mobile in all four categories. **Partly met**, measured locally with gzip:
+
+  | Page     | Performance | Accessibility | Best practices | SEO |
+  | -------- | ----------- | ------------- | -------------- | --- |
+  | `/`      | 87–90       | 100           | 100            | 100 |
+  | `/work/` | 95–97       | 100           | 100            | 100 |
+
+  The home page loses its points to main-thread time from the galaxy. The test browser has no GPU and draws WebGL in software under a 4× CPU slowdown, so this is a worst case. Re-measure on the deployed site and on a real phone before deciding whether to lower the star count.
+
+- [x] Update `CHANGES_INDEX.md` (R9).
+
+### After launch
+
+- [ ] Merge `portfolio-improvements` into `main` through a pull request.
+- [ ] Branch cleanup (R8). It could not be run from the agent session; the commands are in the session notes.
+- [ ] Phone test of the galaxy (Phase 3).
+- [ ] Upgrade to Next 16 to clear the remaining `npm audit` warnings.
 
 ## 5. Order and size
 

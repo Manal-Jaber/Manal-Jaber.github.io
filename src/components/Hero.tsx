@@ -17,10 +17,10 @@ export function Hero() {
                 into the page; the section clips whatever overflows. */}
             <GalaxyCanvas className="absolute left-1/2 top-1/2 h-[460px] w-[620px] max-w-none -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(closest-side,black_40%,transparent)] md:h-[600px] md:w-[1000px]" />
             <Image
-              src="/avatars/with-laptop.png"
+              src="/avatars/with-laptop.webp"
               alt={`Cartoon avatar of ${site.fullName} thinking behind a laptop`}
-              width={691}
-              height={558}
+              width={680}
+              height={549}
               priority
               sizes="(min-width: 768px) 340px, 260px"
               className="relative z-10 h-auto w-[260px] md:w-[340px]"
@@ -52,10 +52,10 @@ export function Hero() {
               ...
             </p>
             <p className="text-base">
-              Because i have not yet become world-weary
+              Because I have not yet become world-weary
             </p>
             <p className="text-xs italic text-accent">
-              inspired by Sophie&apos;s World - Jostein Gaarder
+              inspired by Sophie&apos;s World, Jostein Gaarder
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3 font-sans md:justify-start">
               <Link href="/#work" className="btn btn-primary">

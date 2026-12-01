@@ -4,7 +4,9 @@ export const site = {
   name: "Manal Jaber",
   fullName: "Manal Jaber-Shehayeb",
   url: "https://manal-jaber.github.io/",
-  description: "Manal Jaber-Shehayeb Portfolio",
+  jobTitle: "Frontend Software Engineer",
+  description:
+    "Portfolio of Manal Jaber-Shehayeb, a frontend software engineer and physicist. Projects built with React, Next.js and Three.js.",
   twitter: "@ManalJaber94",
   keywords: [
     "Software Engineer",

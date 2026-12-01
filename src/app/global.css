@@ -57,26 +57,32 @@
   }
 }
 
-/* Fade sections in as they scroll into view. Pure CSS: browsers without
-   scroll-driven animations, and people who prefer reduced motion, see the
-   content immediately. */
-@keyframes reveal {
+/* Slide sections up, and fade them in, as they scroll into view. Pure CSS:
+   browsers without scroll-driven animations, and people who prefer reduced
+   motion, see the content immediately. The fade finishes once a sliver of the
+   element is on screen, so text is never left half-transparent. */
+@keyframes reveal-fade {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
   }
-  to {
-    opacity: 1;
-    transform: none;
+}
+
+@keyframes reveal-rise {
+  from {
+    transform: translateY(1.5rem);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+      animation:
+        reveal-fade linear both,
+        reveal-rise linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% entry 12%,
+        entry 0% entry 45%;
     }
   }
 }

@@ -34,15 +34,24 @@ export function GalaxyCanvas({ className = "" }: { className?: string }) {
       }
     };
 
-    // Wait until the browser is idle so the galaxy never delays first paint.
-    const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(load, { timeout: 2000 })
-      : window.setTimeout(load, 200);
+    // Start only after the page has finished loading and the browser is
+    // idle, so the galaxy never competes with the page's own content.
+    let idle: number | undefined;
+    const whenIdle = () => {
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(load, { timeout: 4000 })
+        : window.setTimeout(load, 500);
+    };
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
 
     return () => {
       cancelled = true;
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
+      window.removeEventListener("load", whenIdle);
+      if (idle !== undefined) {
+        if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+        else window.clearTimeout(idle);
+      }
       dispose?.();
     };
   }, []);

@@ -64,6 +64,17 @@ Use `accent` for purple text; `brand` is too dark to read on the background.
 Pages are Server Components and ship as static HTML. Only `Nav.tsx` (mobile menu and active
 link) and `GalaxyCanvas.tsx` run in the browser. New code is written in TypeScript.
 
+## Images and SEO
+
+- Save screenshots as WebP, about 800 px wide, in `public/img/projects/`. The
+  site is a static export, so Next.js does not resize images for you.
+- `src/app/opengraph-image.png` (1200 × 630) is the preview shown when the site
+  is shared. `src/app/icon.png`, `apple-icon.png` and `public/icons/` are the
+  browser and home-screen icons.
+- `sitemap.ts`, `robots.ts` and `manifest.ts` in `src/app/` generate
+  `sitemap.xml`, `robots.txt` and the web manifest at build time. Add new routes
+  to the list in `sitemap.ts`.
+
 ## The galaxy hero
 
 The spiral galaxy behind the avatar is plain three.js (no React Three Fiber):
