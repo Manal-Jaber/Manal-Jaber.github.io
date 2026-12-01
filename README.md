@@ -61,8 +61,22 @@ Colours are CSS variables at the top of `src/app/global.css`, exposed to
 Tailwind as `background`, `surface`, `raised`, `brand`, `accent` and `muted`.
 Use `accent` for purple text; `brand` is too dark to read on the background.
 
-Pages are Server Components and ship as static HTML. Only `Nav.tsx` runs in the
-browser (mobile menu and active link). New code is written in TypeScript.
+Pages are Server Components and ship as static HTML. Only `Nav.tsx` (mobile menu and active
+link) and `GalaxyCanvas.tsx` run in the browser. New code is written in TypeScript.
+
+## The galaxy hero
+
+The spiral galaxy behind the avatar is plain three.js (no React Three Fiber):
+
+- `src/components/galaxy/createGalaxy.ts` builds the scene: one `Points` object
+  with a small GLSL shader. The constants at the top control the shape and
+  colours (`BRANCHES`, `SPIN`, `SCATTER`, `COLOR_*`).
+- `src/components/galaxy/GalaxyCanvas.tsx` loads that module after the page has
+  painted, so three.js is not part of the initial download.
+
+It pauses when scrolled out of view, draws a single still frame for visitors who
+prefer reduced motion, and falls back to the purple glow when WebGL is missing.
+The agent skills in `.claude/skills/` describe the three.js patterns it follows.
 
 ## Deploying
 

@@ -163,32 +163,34 @@ Build notes are taken from the three skills in `.claude/skills/`.
 
 **Component**
 
-- [ ] `src/components/GalaxyCanvas.tsx`, loaded with `next/dynamic({ ssr: false })` after first paint. Pin `three@0.187`, the release the skills were verified against.
-- [ ] A CSS radial gradient sits behind the canvas. It is the fallback before JS loads, when WebGL is unavailable, and under reduced motion.
+- [x] `src/components/galaxy/GalaxyCanvas.tsx` imports `createGalaxy.ts` (and three.js) on demand once the browser is idle. Pin `three@0.187`, the release the skills were verified against.
+- [x] The blurred purple glow sits behind the canvas. It is the fallback before JS loads, when WebGL is unavailable, and under reduced motion.
 
 **Renderer and loop** (`threejs-scene-setup`)
 
-- [ ] `WebGLRenderer`, not `WebGPURenderer`: a GLSL `ShaderMaterial` renders nothing under WebGPU.
-- [ ] Cap the pixel ratio: `Math.min(devicePixelRatio, 1.5)`.
-- [ ] Drive the scene with `renderer.setAnimationLoop` and `THREE.Timer` (`THREE.Clock` is deprecated). Clamp the delta to 0–0.1 s.
-- [ ] Size the canvas to the hero element with a `ResizeObserver`; update `camera.aspect` and call `updateProjectionMatrix()`.
-- [ ] **Pause when not visible:** `setAnimationLoop(null)` when the hero scrolls out of view (`IntersectionObserver`) or the tab is hidden.
-- [ ] **Reduced motion:** render one static frame and do not start the loop.
-- [ ] **Clean up on unmount:** dispose the geometry, material and renderer, and disconnect the observers and the timer.
+- [x] `WebGLRenderer`, not `WebGPURenderer`: a GLSL `ShaderMaterial` renders nothing under WebGPU.
+- [x] Cap the pixel ratio: `Math.min(devicePixelRatio, 1.5)`.
+- [x] Drive the scene with `renderer.setAnimationLoop` and `THREE.Timer` (`THREE.Clock` is deprecated). Clamp the delta to 0–0.1 s.
+- [x] Size the canvas to the hero element with a `ResizeObserver`; update `camera.aspect` and call `updateProjectionMatrix()`.
+- [x] **Pause when not visible:** `setAnimationLoop(null)` when the hero scrolls out of view (`IntersectionObserver`) or the tab is hidden.
+- [x] **Reduced motion:** render one static frame and do not start the loop.
+- [x] **Clean up on unmount:** dispose the geometry, material and renderer, and disconnect the observers and the timer.
 
 **Shader** (`shader-programming`, `threejs-materials-lighting`)
 
-- [ ] Vertex stage places and sizes points; fragment stage draws a soft round glow from `gl_PointCoord`.
-- [ ] Use `smoothstep` with ascending edges for the falloff. Avoid `discard` and per-pixel branches.
-- [ ] `precision highp float;`, with uniform defaults set from JS (GLSL ES rejects initialisers).
-- [ ] Pass absolute time as a uniform and wrap it before it grows large, to avoid shimmer on phones.
-- [ ] Additive blending, `transparent: true`, `depthWrite: false`. No lights, textures or tone mapping are needed.
+- [x] Vertex stage places and sizes points; fragment stage draws a soft round glow from `gl_PointCoord`.
+- [x] Use `smoothstep` with ascending edges for the falloff. Avoid `discard` and per-pixel branches.
+- [x] `precision highp float;`, with uniform defaults set from JS (GLSL ES rejects initialisers).
+- [x] Pass time as a `highp` uniform. It only advances while the hero is on screen. It is not wrapped, because the arms rotate at different speeds and a wrap would make them jump; precision stays fine for hours of continuous viewing.
+- [x] Additive blending, `transparent: true`, `depthWrite: false`. No lights, textures or tone mapping are needed.
 
 **Verify**
 
-- [ ] Playwright smoke test from `threejs-scene-setup`: no console errors, draw calls > 0, non-zero canvas, scene survives a forced context loss.
-- [ ] Bundle check: three.js must not appear in the initial page chunk.
-- [ ] Manual check on a mid-range phone for frame rate and heat.
+- [x] Playwright smoke test from `threejs-scene-setup`: no console errors, draw calls > 0, non-zero canvas, scene survives a forced context loss.
+- [x] Bundle check: three.js must not appear in the initial page chunk.
+- [ ] Manual check on a mid-range phone for frame rate and heat. **Still to do**: this needs a real device.
+
+Measured: three.js loads as two on-demand chunks, about 136 KB gzipped together, and neither is referenced by the initial HTML. Star count is 14,000 on desktop and 6,000 below 768 px.
 
 ### Phase 4: Content (ongoing)
 

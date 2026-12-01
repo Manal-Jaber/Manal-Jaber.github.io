@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { GalaxyCanvas } from "@/components/galaxy/GalaxyCanvas";
 import { site } from "@/content/site";
 
 export function Hero() {
@@ -8,9 +9,13 @@ export function Hero() {
       <div className="container-page grid items-center gap-10 py-12 md:grid-cols-2 md:gap-6 md:py-24">
         <div className="flex justify-center md:justify-end md:pr-6">
           <div className="group relative inline-block">
-            {/* Glow behind the avatar; it drifts while the avatar is hovered. */}
+            {/* Glow behind the avatar; it drifts while the avatar is hovered.
+                It is also what shows before the galaxy loads, or without WebGL. */}
             <div className="absolute -inset-2 rounded-full bg-[#763CAC] opacity-75 blur-2xl group-hover:animate-wobble motion-reduce:animate-none" />
             <div className="absolute -inset-2 rounded-full bg-[#320F85] opacity-50 blur-3xl group-hover:animate-wobble motion-reduce:animate-none" />
+            {/* Spiral galaxy centred on the avatar. The mask fades its edges
+                into the page; the section clips whatever overflows. */}
+            <GalaxyCanvas className="absolute left-1/2 top-1/2 h-[460px] w-[620px] max-w-none -translate-x-1/2 -translate-y-1/2 [mask-image:radial-gradient(closest-side,black_40%,transparent)] md:h-[600px] md:w-[1000px]" />
             <Image
               src="/avatars/with-laptop.png"
               alt={`Cartoon avatar of ${site.fullName} thinking behind a laptop`}
@@ -23,7 +28,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="flex flex-row items-start justify-center gap-3 md:justify-start">
+        <div className="relative z-10 flex flex-row items-start justify-center gap-3 md:justify-start">
           <Image
             src="/vectors/arrow.svg"
             className="mt-4 hidden lg:block"
