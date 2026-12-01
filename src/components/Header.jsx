@@ -105,7 +105,7 @@ const Header = () => {
             <Link
               key={`nav-${href}-${index}`}
               href={href}
-              className="hover:opacity-80 transition-opacity"
+              className="transition-opacity hover:opacity-80"
             >
               {label}
             </Link>

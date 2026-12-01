@@ -41,7 +41,7 @@ export default function Page() {
 
   return (
     <div className="relative mx-auto mt-36 h-full w-3/4 touch-auto">
-      <h1 className="text-3xl mb-8">Check my latest projects</h1>
+      <h1 className="mb-8 text-3xl">Check my latest projects</h1>
       <ul className="grid grid-cols-3 gap-14">
         {data?.projects?.map((project, index) => {
           return (

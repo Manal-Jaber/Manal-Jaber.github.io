@@ -46,7 +46,7 @@ const AboutMe = () => {
         const { title, description, details, skills } = item;
         return (
           <li key={`about-item-${index}`} className="flex flex-row gap-2">
-            <div className="flex flex-col gap-12 max-w-xl 2xl:max-w-2xl">
+            <div className="flex max-w-xl flex-col gap-12 2xl:max-w-2xl">
               <div
                 onMouseEnter={() => setMouseOver(index)}
                 onMouseLeave={() => setMouseOver(null)}
@@ -67,7 +67,7 @@ const AboutMe = () => {
               <p>{details}</p>
             </div>
             {skills && (
-              <ul className="flex flex-col gap-2 w-full">
+              <ul className="flex w-full flex-col gap-2">
                 {skills.map((skill, skillIndex) => {
                   const { category, list } = skill;
                   return (
@@ -80,7 +80,7 @@ const AboutMe = () => {
                         return (
                           <div
                             key={`skill-item-${itemIndex}`}
-                            className="flex flex-col items-center gap-2 h-fit w-1/5"
+                            className="flex h-fit w-1/5 flex-col items-center gap-2"
                           >
                             <CustomImage img={icon} className="h-12 w-12" />
                             <span className="text-xs">{label}</span>

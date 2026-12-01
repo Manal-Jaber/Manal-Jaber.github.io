@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Manal Jaber-Shehayeb · Portfolio
 
-## Getting Started
+Personal portfolio, live at <https://manal-jaber.github.io/>.
 
-First, run the development server:
+Built with Next.js 15 (App Router, static export), React 19 and Tailwind CSS 3.
+
+## Getting started
+
+Requires Node 20 or newer.
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command                | What it does                                         |
+| ---------------------- | ---------------------------------------------------- |
+| `npm run dev`          | Start the dev server                                 |
+| `npm run build`        | Build the static site into `out/`                    |
+| `npm start`            | Serve the built `out/` folder locally                |
+| `npm run lint`         | Run ESLint                                           |
+| `npm run typecheck`    | Run the TypeScript compiler without emitting files   |
+| `npm run format`       | Format every file with Prettier                      |
+| `npm run format:check` | Check formatting without changing files (used by CI) |
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/app/            Routes: / , /work , /articles , /interests
+src/components/     Header, Intro, AboutMe, Project
+src/subcomponents/  CustomImage
+public/data/        Page content (JSON)
+public/             Images, icons, fonts
+.claude/skills/     Agent skills used when working on the 3D hero
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Text and links live in `public/data/`:
 
-## Deploy on Vercel
+| File          | Controls                          |
+| ------------- | --------------------------------- |
+| `Header.json` | Name, avatar and navigation links |
+| `Home.json`   | About sections and skill icons    |
+| `Work.json`   | Project cards on `/work`          |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+New code can be written in TypeScript (`.ts` / `.tsx`). Existing `.js` / `.jsx`
+files keep working and are converted as they are touched.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying
+
+Every push to `main` runs `.github/workflows/next-deploy.yml`, which builds the
+static export and publishes `out/` to GitHub Pages. The export settings are in
+`next.config.mjs`, so a local `npm run build` produces the same output.
+
+Pull requests run `.github/workflows/ci.yml`: format check, lint, type check and
+build.
+
+## Roadmap and history
+
+- [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md): the phased improvement plan.
+- [`CHANGES_INDEX.md`](CHANGES_INDEX.md): which commit or PR introduced what.

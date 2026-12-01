@@ -4,16 +4,16 @@ Revision 2, 1 Dec 2026. Based on `main` at `ad006dd`, the history in [`CHANGES_I
 
 ## What changed in this revision
 
-| Area | Revision 1 | Revision 2 | Why |
-|---|---|---|---|
-| Working branch | Reset `modern-design` from `main` | Work on `portfolio-improvements`; leave `modern-design` alone | The index shows `modern-design` has 0 commits that `main` lacks, so there is nothing to rebuild from |
-| 3D stack | React Three Fiber + drei + tunnel-rat | **Plain three.js in one client component** | One starfield needs none of the R3F machinery, and the new skills cover plain three.js exactly |
-| Site structure | Four routes, two of them placeholders | **One-page home with anchor sections**, plus `/work` | Removes the "in progress" pages and the empty nav targets |
-| Content | JSON files with TS types | **Typed TS modules** in `src/content/` | Typos in a key or a missing field fail the build instead of failing at runtime |
-| Header | Hide/show on scroll with a JS hook | **CSS-only sticky header** | No scroll listener, no jump, no client JS |
-| Skill icons | 11 PNG files | **Inline SVG icons** | Sharp at any size, recolourable, no image requests |
-| Branch cleanup | "Delete once confirmed" | **Confirmed safe**: tag two, delete 14 | The index verified every other branch is contained in `main` |
-| Rewrites | Convert everything at once | **Incremental PRs, no third rewrite** | The index shows two full rewrites that each threw away finished work |
+| Area           | Revision 1                            | Revision 2                                                    | Why                                                                                                  |
+| -------------- | ------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Working branch | Reset `modern-design` from `main`     | Work on `portfolio-improvements`; leave `modern-design` alone | The index shows `modern-design` has 0 commits that `main` lacks, so there is nothing to rebuild from |
+| 3D stack       | React Three Fiber + drei + tunnel-rat | **Plain three.js in one client component**                    | One starfield needs none of the R3F machinery, and the new skills cover plain three.js exactly       |
+| Site structure | Four routes, two of them placeholders | **One-page home with anchor sections**, plus `/work`          | Removes the "in progress" pages and the empty nav targets                                            |
+| Content        | JSON files with TS types              | **Typed TS modules** in `src/content/`                        | Typos in a key or a missing field fail the build instead of failing at runtime                       |
+| Header         | Hide/show on scroll with a JS hook    | **CSS-only sticky header**                                    | No scroll listener, no jump, no client JS                                                            |
+| Skill icons    | 11 PNG files                          | **Inline SVG icons**                                          | Sharp at any size, recolourable, no image requests                                                   |
+| Branch cleanup | "Delete once confirmed"               | **Confirmed safe**: tag two, delete 14                        | The index verified every other branch is contained in `main`                                         |
+| Rewrites       | Convert everything at once            | **Incremental PRs, no third rewrite**                         | The index shows two full rewrites that each threw away finished work                                 |
 
 ## 1. Where things stand
 
@@ -32,6 +32,7 @@ Each rewrite discarded working features. v1 had social links, a contact entry in
 ### Problems on `main` today
 
 **Rendering, performance and SEO**
+
 - `Header`, `AboutMe` and `/work` fetch JSON in the browser and render nothing until it arrives. The deployed HTML has no content, so crawlers and link previews see an empty page and visitors see "Loading..." on every visit.
 - Every route is marked `"use client"`.
 - `next.config.mjs` is empty. The static export only works because the deploy workflow patches the config, so a local build differs from the deployed one.
@@ -40,21 +41,25 @@ Each rewrite discarded working features. v1 had social links, a contact entry in
 - About 520 KB of unused files are deployed: 48 avatar frames, `girlcoding.jpeg`, `profile.jpg`, four spare avatars, the vecteezy laptop image and `HomePage.json`.
 
 **Layout and responsiveness**
+
 - Fixed widths (`w-3/4`, `grid-cols-3`), an absolutely positioned intro text block and `flex-row` About rows. On phones the content overlaps or overflows.
 - The header switches between `fixed` and `absolute` while scrolling, which makes the page jump.
 - No mobile menu.
 
 **Accessibility**
+
 - Purple `#7127BA` on `#11071F` has a contrast ratio of 2.5:1. WCAG AA needs 4.5:1 for normal text.
 - Two `<h1>` elements on `/work`, no `<main>` landmark, weak alt text, external project links with no `rel` and no visible focus style.
 
 **Content**
+
 - No way to contact Manal: `socialData` is never rendered and every link is `#`.
 - `/articles` and `/interests` are placeholder pages.
 - Copy typos ("Because i have", "afterwords", "applications.I"). Projects have no tags, role or year.
 - `README.md` is create-next-app boilerplate.
 
 **Repo hygiene**
+
 - 18 remote branches; 16 are fully merged leftovers.
 - No lint or build check on pull requests.
 
@@ -123,15 +128,17 @@ Add one row to `CHANGES_INDEX.md` in each PR. It currently describes `main` at `
 Each phase is one PR from `portfolio-improvements` (or a short branch off it) into `main`.
 
 ### Phase 0: Tooling and safety net (½ day)
-- [ ] Upgrade Next to the current patched release and re-run the build.
-- [ ] Make `next.config` explicit: `output: 'export'`, `images: { unoptimized: true }`, `trailingSlash: true`.
-- [ ] Add `ci.yml` running `lint` and `build` on pull requests.
-- [ ] Add Prettier with the Tailwind plugin, and `.editorconfig`.
-- [ ] Enable TypeScript with `allowJs`, so files convert one at a time as they are touched.
-- [ ] Replace the README with setup, content-editing and deploy notes.
+
+- [x] Upgrade Next to the current patched release and re-run the build.
+- [x] Make `next.config` explicit: `output: 'export'`, `images: { unoptimized: true }`, `trailingSlash: true`.
+- [x] Add `ci.yml` running `lint` and `build` on pull requests.
+- [x] Add Prettier with the Tailwind plugin, and `.editorconfig`.
+- [x] Enable TypeScript with `allowJs`, so files convert one at a time as they are touched.
+- [x] Replace the README with setup, content-editing and deploy notes.
 - [ ] Branch cleanup (R8).
 
 ### Phase 1: Foundations (1–2 days)
+
 - [ ] Move content to typed modules (R4). Remove every `fetch`, `isMounted` and loading state.
 - [ ] Make pages and layout Server Components. Keep `"use client"` for the avatar hover, the mobile menu and the 3D canvas only.
 - [ ] CSS-only sticky header with a mobile menu button (`aria-expanded`) and an active-link style (R5).
@@ -140,6 +147,7 @@ Each phase is one PR from `portfolio-improvements` (or a short branch off it) in
 - [ ] Inline SVG icons (R6).
 
 ### Phase 2: Design refresh (2–3 days)
+
 - [ ] **Tokens:** colours as CSS variables. Text accent around `#A97CF8` (verify ≥ 4.5:1 on the background); keep `#7127BA` for large and decorative elements. One type scale and one spacing scale.
 - [ ] **Layout:** `max-w-6xl px-4 md:px-8` container. Hero as a grid that stacks on mobile. About as cards. Work as `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`.
 - [ ] **One-page home** with anchor sections (R3).
@@ -152,10 +160,12 @@ Each phase is one PR from `portfolio-improvements` (or a short branch off it) in
 Build notes are taken from the three skills in `.claude/skills/`.
 
 **Component**
+
 - [ ] `src/components/GalaxyCanvas.tsx`, loaded with `next/dynamic({ ssr: false })` after first paint. Pin `three@0.187`, the release the skills were verified against.
 - [ ] A CSS radial gradient sits behind the canvas. It is the fallback before JS loads, when WebGL is unavailable, and under reduced motion.
 
 **Renderer and loop** (`threejs-scene-setup`)
+
 - [ ] `WebGLRenderer`, not `WebGPURenderer`: a GLSL `ShaderMaterial` renders nothing under WebGPU.
 - [ ] Cap the pixel ratio: `Math.min(devicePixelRatio, 1.5)`.
 - [ ] Drive the scene with `renderer.setAnimationLoop` and `THREE.Timer` (`THREE.Clock` is deprecated). Clamp the delta to 0–0.1 s.
@@ -165,6 +175,7 @@ Build notes are taken from the three skills in `.claude/skills/`.
 - [ ] **Clean up on unmount:** dispose the geometry, material and renderer, and disconnect the observers and the timer.
 
 **Shader** (`shader-programming`, `threejs-materials-lighting`)
+
 - [ ] Vertex stage places and sizes points; fragment stage draws a soft round glow from `gl_PointCoord`.
 - [ ] Use `smoothstep` with ascending edges for the falloff. Avoid `discard` and per-pixel branches.
 - [ ] `precision highp float;`, with uniform defaults set from JS (GLSL ES rejects initialisers).
@@ -172,17 +183,20 @@ Build notes are taken from the three skills in `.claude/skills/`.
 - [ ] Additive blending, `transparent: true`, `depthWrite: false`. No lights, textures or tone mapping are needed.
 
 **Verify**
+
 - [ ] Playwright smoke test from `threejs-scene-setup`: no console errors, draw calls > 0, non-zero canvas, scene survives a forced context loss.
 - [ ] Bundle check: three.js must not appear in the initial page chunk.
 - [ ] Manual check on a mid-range phone for frame rate and heat.
 
 ### Phase 4: Content (ongoing)
+
 - [ ] Fix copy and typos.
 - [ ] Per-project data: role, stack, year, repo link, two-line summary.
 - [ ] Real contact links.
 - [ ] Bring back Articles or Interests only when there is content, as MDX files or external links.
 
 ### Phase 5: Quality and launch (½ day)
+
 - [ ] Per-page `title` and `description`, `sitemap.ts`, `robots.ts`, OG image, web manifest, JSON-LD `Person`.
 - [ ] Skip link, `<main>`/`<nav>`/`<footer>` landmarks, one `h1` per page, keyboard pass, axe run.
 - [ ] Lighthouse ≥ 95 on mobile in all four categories.
@@ -190,14 +204,14 @@ Build notes are taken from the three skills in `.claude/skills/`.
 
 ## 5. Order and size
 
-| Phase | Effort | Visible impact |
-|---|---|---|
-| 0 Tooling | ½ d | none (unblocks the rest) |
-| 1 Foundations | 1–2 d | content loads instantly, usable on mobile |
-| 2 Design refresh | 2–3 d | high |
-| 3 Galaxy hero | 1–2 d | high |
-| 4 Content | ongoing | high |
-| 5 Quality and launch | ½ d | SEO, accessibility |
+| Phase                | Effort  | Visible impact                            |
+| -------------------- | ------- | ----------------------------------------- |
+| 0 Tooling            | ½ d     | none (unblocks the rest)                  |
+| 1 Foundations        | 1–2 d   | content loads instantly, usable on mobile |
+| 2 Design refresh     | 2–3 d   | high                                      |
+| 3 Galaxy hero        | 1–2 d   | high                                      |
+| 4 Content            | ongoing | high                                      |
+| 5 Quality and launch | ½ d     | SEO, accessibility                        |
 
 Total: about 6–9 working days, down from 8–10 in revision 1 because the 3D phase is smaller.
 

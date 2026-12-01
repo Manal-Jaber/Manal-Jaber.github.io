@@ -16,16 +16,14 @@ const Intro = () => {
 
           {/* Glow Effect */}
           <div
-            className={`absolute -inset-2 bg-[#763CAC] rounded-full blur-2xl opacity-75 ${
+            className={`absolute -inset-2 rounded-full bg-[#763CAC] opacity-75 blur-2xl ${
               isHovered ? "animate-wobble" : ""
-            }
-        `}
+            } `}
           />
           <div
-            className={`absolute -inset-2 bg-[#320F85] rounded-full blur-3xl opacity-50 ${
+            className={`absolute -inset-2 rounded-full bg-[#320F85] opacity-50 blur-3xl ${
               isHovered ? "animate-wobble" : ""
-            }
-        `}
+            } `}
           />
 
           <Image
