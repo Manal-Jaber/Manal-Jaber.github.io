@@ -55,7 +55,7 @@ Each rewrite discarded working features. v1 had social links, a contact entry in
 - `README.md` is create-next-app boilerplate.
 
 **Repo hygiene**
-- 16 remote branches; 14 are fully merged leftovers.
+- 18 remote branches; 16 are fully merged leftovers.
 - No lint or build check on pull requests.
 
 ## 2. Goals
@@ -110,7 +110,7 @@ Bring back the social links and contact entry that existed in v1 (`395f31a`, `6d
 The index confirms these are contained in `main`.
 
 - **Tag and delete:** `version-1` → tag `v1`; `modern-design` → tag `archive/r3f-2024`.
-- **Delete:** `new-design`, `content`, `page/landing`, `page/projects`, `component/Navbar`, `component/Title-Tag`, `component/ImageTextContainer`, `global/setup`, `gh-pages`, `Manal-Jaber-patch-1` to `-4`.
+- **Delete:** `new-design`, `content`, `page/landing`, `page/projects`, `component/Navbar`, `component/Title-Tag`, `component/ImageTextContainer`, `global/setup`, `gh-pages`, `Manal-Jaber-patch-1` to `-4`, `claude/cool-davinci-l5w5g1`.
 
 Check the repository's Pages settings before deleting `gh-pages`. The deploy uses GitHub Actions, so it should be unused.
 
