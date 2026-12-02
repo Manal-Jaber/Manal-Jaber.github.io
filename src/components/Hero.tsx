@@ -36,32 +36,47 @@ export function Hero() {
             width={78}
             height={48}
           />
-          <div className="flex max-w-md flex-col gap-2 text-center font-display md:text-left">
+          <div className="flex max-w-md flex-col gap-2 text-center font-voice md:text-left">
             <h1 className="flex flex-col gap-1">
               <span className="text-base text-muted">Hello, I am</span>
-              <span className="text-4xl leading-tight text-accent md:text-5xl">
+              <span className="text-4xl leading-tight text-ink md:text-5xl">
                 {site.fullName}
               </span>
             </h1>
-            <p className="text-lg">Curious Child</p>
-            <p className="mt-2 text-2xl">
+            <p className="text-lg text-ink">Curious Child</p>
+            <p className="mt-2 text-2xl text-ink">
               Astonished by the{" "}
               <span className="bg-[url('/vectors/Ellipse.svg')] bg-contain bg-center bg-no-repeat px-4 text-accent">
                 World
               </span>
               ...
             </p>
-            <p className="text-base">
+            <p className="text-base text-muted">
               Because I have not yet become world-weary
             </p>
-            <p className="text-xs italic text-accent">
+            <p className="text-xs italic text-faint">
               inspired by Sophie&apos;s World, Jostein Gaarder
             </p>
+
+            <p className="mt-6 font-sans text-base leading-relaxed text-muted">
+              {site.intro}
+            </p>
+            <p className="mt-3 inline-flex items-center justify-center gap-2 font-sans text-sm text-faint md:justify-start">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-star opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-star" />
+              </span>
+              <span>
+                Now: {site.current.role} at{" "}
+                <span className="text-ink">{site.current.company}</span>
+              </span>
+            </p>
+
             <div className="mt-6 flex flex-wrap justify-center gap-3 font-sans md:justify-start">
-              <Link href="/#work" className="btn btn-primary">
-                See my work
+              <Link href="/projects/" className="btn btn-primary">
+                See my projects
               </Link>
-              <Link href="/#contact" className="btn btn-secondary">
+              <Link href="/contact/" className="btn btn-secondary">
                 Get in touch
               </Link>
             </div>

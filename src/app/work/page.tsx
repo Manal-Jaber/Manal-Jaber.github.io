@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { projects } from "@/content/projects";
+import Link from "next/link";
 
+// /work/ was renamed to /projects/. GitHub Pages cannot send real redirects,
+// so this page forwards old links and tells search engines where to look.
 export const metadata: Metadata = {
-  title: "Work",
-  description:
-    "Projects by Manal Jaber-Shehayeb: 3D experiences built with Three.js, web apps and websites.",
-  alternates: { canonical: "/work/" },
+  title: "Projects",
+  robots: { index: false },
+  alternates: { canonical: "/projects/" },
 };
 
 export default function Page() {
   return (
-    <div className="container-page py-12 md:py-20">
-      <h1 className="mb-8 font-display text-3xl md:mb-12 md:text-4xl">
-        Check my latest projects
-      </h1>
-      <ProjectGrid projects={projects} headingAs="h2" eagerFirstRow />
+    <div className="container-page py-24 text-center">
+      {/* React places this tag in the document head. */}
+      <meta httpEquiv="refresh" content="0; url=/projects/" />
+      <p className="text-muted">
+        This page moved to{" "}
+        <Link href="/projects/" className="text-accent underline">
+          Projects
+        </Link>
+        .
+      </p>
     </div>
   );
 }

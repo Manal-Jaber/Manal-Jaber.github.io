@@ -7,14 +7,18 @@ import { site } from "@/content/site";
 export function Header() {
   const { name, avatar, avatarAnimatedSrc, nav } = site;
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-surface/80 backdrop-blur-md">
+    <header
+      // Kept still during page transitions, as an anchor (see global.css).
+      style={{ viewTransitionName: "site-header" }}
+      className="sticky top-0 z-50 border-b border-white/10 bg-surface/80 backdrop-blur-md"
+    >
       <div className="container-page flex items-center justify-between py-3">
         <Link
           href="/"
           aria-label={`${name}, home`}
           className="group flex flex-row items-center gap-4"
         >
-          <span className="font-display text-xl">{name}</span>
+          <span className="font-voice text-xl">{name}</span>
           <span
             className="relative block"
             style={{ width: avatar.width, height: avatar.height }}

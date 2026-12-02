@@ -33,9 +33,9 @@ Open <http://localhost:3000>.
 ## Project layout
 
 ```
-src/app/            Routes: / (one-page home) and /work
+src/app/            Routes: / (with About), /experience, /projects, /research, /teaching, /writing, /contact
 src/app/fonts/      Preahvihear, loaded with next/font
-src/components/     Header, Nav, Hero, About, FeaturedWork, Contact, Footer, ...
+src/components/     Header, Nav, Hero, About, Toolbox, PageHeader, PageTransition, ...
 src/content/        Page content as typed TypeScript modules
 public/             Images served as-is
 .claude/skills/     Agent skills used when working on the 3D hero
@@ -45,24 +45,34 @@ public/             Images served as-is
 
 Text and links live in `src/content/`:
 
-| File          | Controls                                                                                                        |
-| ------------- | --------------------------------------------------------------------------------------------------------------- |
-| `site.ts`     | Name, avatar, navigation, metadata, and the `contact` block (social links, optional `email` and `cv`)           |
-| `about.ts`    | About sections and their skill lists                                                                            |
-| `projects.ts` | Project cards. `featured: true` puts a project on the home page; `year`, `tags`, `href` and `repo` are optional |
-| `icons.ts`    | Brand icons available to skills                                                                                 |
-| `types.ts`    | The shape each content file must follow                                                                         |
+| File            | Controls                                                                                      |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| `pages.ts`      | The seven pages: letter number, question, title, lead and constellation                       |
+| `site.ts`       | Name, title, hero roles and intro, portrait, navigation, metadata, `contact`                  |
+| `about.ts`      | Highlights strip, the three-chapter story, toolbox, education, awards                         |
+| `experience.ts` | Jobs on the timeline, and the VML client brands                                               |
+| `projects.ts`   | Projects. `group` is `featured`, `3d` or `early`; `year`, `tags`, `href`, `logo` are optional |
+| `research.ts`   | Research projects, and the teaching and outreach list                                         |
+| `writing.ts`    | The book and other writing                                                                    |
+| `icons.ts`      | Brand icons used for social links                                                             |
+| `types.ts`      | The shape each content file must follow                                                       |
+
+To offer CV downloads, put PDFs without a phone number in `public/cv/` and list
+them in `contact.cv` in `site.ts`.
 
 Content is checked at build time: a missing field or an unknown icon name
 fails `npm run typecheck` and `npm run build` instead of breaking the live page.
 A project with no `href` is shown as a plain card with no link.
 
 Colours are CSS variables at the top of `src/app/global.css`, exposed to
-Tailwind as `background`, `surface`, `raised`, `brand`, `accent` and `muted`.
-Use `accent` for purple text; `brand` is too dark to read on the background.
+Tailwind as `background`, `surface`, `raised`, `brand`, `accent`, `muted` and
+`gold`. Use `accent` for purple text; `brand` is too dark to read on the
+background. Fonts: Preahvihear for headings and the hero, the system sans-serif
+for body text. See `THEME.md`.
 
-Pages are Server Components and ship as static HTML. Only `Nav.tsx` (mobile menu and active
-link) and `GalaxyCanvas.tsx` run in the browser. New code is written in TypeScript.
+Pages are Server Components and ship as static HTML. Only `Nav.tsx` (mobile menu),
+`RoleRotator.tsx` (typed roles), `Spotlight.tsx` (card glow) and
+`GalaxyCanvas.tsx` run in the browser. New code is written in TypeScript.
 
 ## Images and SEO
 
@@ -99,6 +109,8 @@ Pull requests run `.github/workflows/ci.yml`: format check, lint, type check and
 build.
 
 ## Roadmap and history
+
+- [`THEME.md`](THEME.md): theme identity (colours, type, motifs, motion, page concepts). Check new work against it.
 
 - [`IMPROVEMENT_PLAN.md`](IMPROVEMENT_PLAN.md): the phased improvement plan.
 - [`CHANGES_INDEX.md`](CHANGES_INDEX.md): which commit or PR introduced what.

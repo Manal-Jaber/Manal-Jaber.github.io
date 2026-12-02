@@ -2,8 +2,37 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    title: "Fosoul",
+    group: "featured",
+    year: 2026,
+    context: "My bookshop",
+    description:
+      "Fosoul is the bookshop I own, and this is its home online: a 3D shop you walk through in the browser, browsing shelves by genre and stopping at the featured and best-seller tables.",
+    image: {
+      src: "/img/projects/fosoul.webp",
+      alt: "Fosoul: a character standing in a 3D bookshop with genre shelves and book tables",
+      width: 1200,
+      height: 578,
+    },
+    logo: {
+      src: "/img/misc/fosoul-logo.webp",
+      alt: "Fosoul logo",
+      width: 256,
+      height: 256,
+    },
+    href: "https://fosoul.vercel.app/",
+    links: [
+      {
+        label: "Fosoul on Instagram",
+        href: "https://www.instagram.com/fosoul.lb/",
+        icon: "instagram",
+      },
+    ],
+  },
+  {
     title: "Haunted House",
-    featured: true,
+    group: "3d",
+    context: "Personal project",
     tags: ["Three.js"],
     description: "A 3D experience of a haunted house I did on Halloween",
     image: {
@@ -16,7 +45,8 @@ export const projects: Project[] = [
   },
   {
     title: "Spiral Galaxy",
-    featured: true,
+    group: "3d",
+    context: "Personal project",
     tags: ["Three.js"],
     description:
       "A 3D experience of a spiral galaxy I did to combine my passion for astronomy with 3D",
@@ -30,7 +60,8 @@ export const projects: Project[] = [
   },
   {
     title: "Newton Tree",
-    featured: true,
+    group: "3d",
+    context: "Personal project",
     tags: ["Three.js"],
     description: "Get your revenge on Newton for finding gravity",
     image: {
@@ -43,6 +74,8 @@ export const projects: Project[] = [
   },
   {
     title: "Petstagram",
+    group: "early",
+    context: "Codi Tech internship",
     imageFit: "contain",
     description:
       "A social platform for animal lovers to share moments and pictures of their pets",
@@ -55,6 +88,8 @@ export const projects: Project[] = [
   },
   {
     title: "E-learning",
+    group: "early",
+    context: "Codi Tech internship",
     description:
       "Online learning platform for students, teachers and administration.",
     image: {
@@ -66,6 +101,8 @@ export const projects: Project[] = [
   },
   {
     title: "All Stiches",
+    group: "early",
+    context: "Codi Tech internship",
     description: "E-commerce website for a crochet store.",
     image: {
       src: "/img/projects/all-stiches.webp",
@@ -76,6 +113,8 @@ export const projects: Project[] = [
   },
   {
     title: "Financial Tracker",
+    group: "early",
+    context: "Codi Tech internship",
     description:
       "Financial application that lets a company manage its expenses and income.",
     image: {
@@ -87,6 +126,8 @@ export const projects: Project[] = [
   },
   {
     title: "Slaves to Siren",
+    group: "early",
+    context: "Codi Tech internship",
     description: "Portfolio website for a band called Slaves to Siren.",
     image: {
       src: "/img/projects/slaves-to-sirens.webp",

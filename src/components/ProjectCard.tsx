@@ -22,7 +22,7 @@ function Arrow() {
 
 type ProjectCardProps = {
   project: Project;
-  /** Heading level for the title: "h2" on /work, "h3" inside a home section. */
+  /** Heading level for the title: "h2" on /projects, "h3" inside a home section. */
   headingAs?: "h2" | "h3";
   /** Load the cover immediately instead of when it scrolls near the viewport. */
   eager?: boolean;
@@ -33,11 +33,20 @@ export function ProjectCard({
   headingAs: Heading = "h3",
   eager = false,
 }: ProjectCardProps) {
-  const { image, imageFit, title, description, href, repo, year, tags } =
-    project;
+  const {
+    image,
+    imageFit,
+    title,
+    description,
+    href,
+    repo,
+    year,
+    tags,
+    context,
+  } = project;
 
   return (
-    <article className="card reveal group relative flex h-full flex-col overflow-hidden transition duration-300 focus-within:border-accent/60 hover:-translate-y-1 hover:border-accent/60 motion-reduce:transform-none">
+    <article className="card spotlight reveal group relative flex h-full flex-col overflow-hidden transition duration-300 focus-within:border-accent/60 hover:-translate-y-1 hover:border-accent/60 motion-reduce:transform-none">
       <div className="relative aspect-[16/10] bg-raised">
         <Image
           src={image.src}
@@ -55,16 +64,17 @@ export function ProjectCard({
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-baseline justify-between gap-3">
-          <Heading className="font-display text-xl">{title}</Heading>
-          {year && <span className="text-sm text-muted">{year}</span>}
+          <Heading className="font-display text-xl text-ink">{title}</Heading>
+          {year && <span className="text-sm text-faint">{year}</span>}
         </div>
+        {context && <p className="label">{context}</p>}
         <p className="text-sm leading-relaxed text-muted">{description}</p>
         {tags && (
           <ul aria-label="Technologies" className="flex flex-wrap gap-2">
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-raised px-2.5 py-0.5 text-xs text-accent"
+                className="rounded-full bg-raised px-2.5 py-0.5 text-xs text-faint"
               >
                 {tag}
               </li>

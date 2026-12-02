@@ -27,7 +27,7 @@ export function Nav({ items }: { items: NavItem[] }) {
     <nav aria-label="Main navigation">
       <button
         type="button"
-        className="flex h-10 w-10 items-center justify-center rounded sm:hidden"
+        className="flex h-10 w-10 items-center justify-center rounded lg:hidden"
         aria-expanded={open}
         aria-controls="nav-links"
         aria-label={open ? "Close menu" : "Open menu"}
@@ -53,7 +53,7 @@ export function Nav({ items }: { items: NavItem[] }) {
         id="nav-links"
         className={`${
           open ? "flex" : "hidden"
-        } absolute inset-x-0 top-full flex-col gap-4 border-b border-white/10 bg-surface p-4 sm:static sm:flex sm:flex-row sm:gap-10 sm:border-0 sm:bg-transparent sm:p-0`}
+        } absolute inset-x-0 top-full flex-col gap-4 border-b border-white/10 bg-surface p-4 lg:static lg:flex lg:flex-row lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:text-sm`}
       >
         {items.map(({ label, href }) => {
           const active = stripSlash(href) === pathname;
