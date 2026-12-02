@@ -153,6 +153,13 @@ flowchart LR
 | Commit | Change |
 |---|---|
 | `e8dfd08` | Adds `IMPROVEMENT_PLAN.md` (113 lines), the only diff against `main` |
+| `11e3515`, `ad006dd` (on `main`) | Added this index and four agent skills in `.claude/skills/` (three.js scene setup, materials and lighting, glTF loading, shader programming) |
+| `2f57986`, `1363348` | Plan revision 2: plain three.js galaxy hero, one-page home, typed content, branch cleanup list |
+| `34dc6e9` | Tooling: Next 15.0.4 → 15.5.29, React 19.3, explicit static export in `next.config.mjs`, TypeScript with `allowJs` (replaces `jsconfig.json`), Prettier + Tailwind plugin, `.editorconfig`, PR checks in `ci.yml`, simplified `next-deploy.yml`, project README |
+| `765982d` | Foundations: content moved from `public/data/*.json` to typed modules in `src/content/`; all pages are Server Components (no client `fetch`, no loading states); CSS sticky header with mobile menu (`Nav.tsx`); font via `next/font/local`; 11 PNG skill icons replaced by inline SVG (`Icon.tsx`); about 2.5 MB of unused assets removed; components converted to TSX |
+| `b9b70da` | Design refresh: colour tokens as CSS variables with a readable `accent` purple; one-page home (Hero, About, Featured work, Contact) with anchor nav; `/articles` and `/interests` removed; responsive layouts; new project cards (cover, tags, Live/Code links); contact section, footer and social links; skip link; CSS scroll fade-in; Preahvihear limited to headings |
+| `52c1339` | Galaxy hero: `three@0.187.0` added; `src/components/galaxy/` draws a shader-driven spiral galaxy behind the hero avatar, lazy-loaded, paused off screen, still frame under reduced motion |
+| Phases 4–5 commit | Copy fixes; per-page metadata, canonical URLs, `sitemap.xml`, `robots.txt`, web manifest, JSON-LD `Person`; new OG image and square icons; styled 404 page; screenshots converted to WebP and font to WOFF2; scroll fade-in reworked so text is never half-transparent |
 
 What the plan contains:
 - Comparison of `modern-design` and `main` (stack, pages, content, 3D, deploy, metadata).
