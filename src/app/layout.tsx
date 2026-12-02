@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "@/app/global.css";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Spotlight } from "@/components/Spotlight";
 import { contact, site } from "@/content/site";
 
 const preahvihear = localFont({
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#11071F",
+  themeColor: "#0D0618",
   colorScheme: "dark",
 };
 
@@ -64,7 +65,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={preahvihear.variable}>
+    <html
+      lang="en"
+      className={preahvihear.variable}
+      // Lets Next turn off smooth scrolling during route changes.
+      data-scroll-behavior="smooth"
+    >
       <body className="flex min-h-screen flex-col bg-background text-white antialiased">
         <a
           href="#main"
@@ -77,6 +83,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <Spotlight />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
